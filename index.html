@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- data-store: "live" shows the App Store button, "soon" says it is coming. -->
+<html lang="en" data-store="soon" data-wheel="light" data-ink="dark" data-finish="plain" data-screen="classic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iClassic: the click wheel is back</title>
+<meta name="description" content="iClassic turns your iPhone into a click-wheel music player for Spotify, Apple Music and your own files. Free, no ads. Try the wheel right here.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f7f7">
+<link rel="canonical" href="https://iclassicapp.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iclassicapp.github.io/">
+<meta property="og:title" content="iClassic: the click wheel is back">
+<meta property="og:description" content="A click-wheel music player for your iPhone. Free, no ads. Try the wheel right here.">
+<meta property="og:image" content="https://iclassicapp.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="library.js" defer></script>
+<script src="band.js" defer></script>
+<script src="game.js" defer></script>
+<script src="player.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+
+<div class="face" id="top">
+<div class="front">
+  <header>
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="32" height="32">iClassic</a>
+    <nav>
+      <a href="#help">Help</a>
+      <a class="cap" href="https://apps.apple.com/app/id6850431583" data-get><span class="live">Get iClassic</span><span class="soon">Coming soon</span></a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="words">
+      <h1>The click wheel is back.</h1>
+      <p class="lead">iClassic turns your iPhone into a <span class="nb">click-wheel</span> music player for Spotify, Apple Music and your own files. The one on this page works.</p>
+      <div class="act">
+        <a class="get" href="https://apps.apple.com/app/id6850431583" data-get><span class="live">Get it on the App Store</span><span class="soon">Coming soon to the App Store</span></a>
+        <p class="free"><b>Free. No ads.</b> For iPhone, iOS 17 or later.</p>
+      </div>
+    </div>
+
+    <div class="player" id="player" tabindex="0" role="group" aria-label="iClassic, working demo" aria-describedby="keys">
+      <div class="lcd" id="lcd" aria-hidden="true"></div>
+      <div class="wheel" id="wheel">
+        <span class="l-menu" aria-hidden="true">MENU</span>
+        <span class="hub"></span>
+        <span class="finger"></span>
+        <button type="button" tabindex="-1" data-do="up">Scroll up</button>
+        <button type="button" tabindex="-1" data-do="down">Scroll down</button>
+        <button type="button" tabindex="-1" data-do="centre">Select</button>
+        <button type="button" tabindex="-1" data-do="menu">Menu</button>
+        <button type="button" tabindex="-1" data-do="play">Play or pause</button>
+        <button type="button" tabindex="-1" data-do="next">Next song</button>
+        <button type="button" tabindex="-1" data-do="previous">Previous song</button>
+      </div>
+      <p class="hidden" id="live" aria-live="polite"></p>
+    </div>
+    <p class="hint" id="keys">Drag the wheel or scroll over it. Keys: <kbd>↑</kbd><kbd>↓</kbd> turn, <kbd>Enter</kbd> select, <kbd>Esc</kbd> menu, <kbd>Space</kbd> play.</p>
+  </main>
+
+  <section class="yours" aria-labelledby="yours">
+    <h2 id="yours">Which one is yours?</h2>
+    <p class="chosen"><b></b> <span></span></p>
+    <div class="strip" id="bodies" role="group" aria-label="Body colours"></div>
+    <div class="strip" id="screens" role="group" aria-label="Screens"></div>
+  </section>
+</div>
+
+<div class="case">
+  <div class="long">
+    <div class="bar" id="bar"><button type="button" class="state" aria-label="Play or pause" hidden></button><b>Music Sources</b><span class="cell" aria-hidden="true"><i></i></span></div>
+
+    <section data-title="Music Sources">
+      <h2>Your music, whichever way you have&nbsp;it.</h2>
+      <ul class="list">
+        <li><b>Spotify</b><p>Your playlists, Liked Songs and podcasts. Spotify needs Premium to play in other apps.</p></li>
+        <li><b>Apple Music</b><p>The library already on your iPhone. Nothing to set up.</p></li>
+        <li><b>Local Files</b><p>Your own MP3, M4A, WAV, AIFF and FLAC files. They play without internet.</p></li>
+        <li><b>Demo Library</b><p>82 made-up songs for a first spin, before you connect anything. They are in the player above.</p></li>
+      </ul>
+    </section>
+
+    <section data-title="Price">
+      <h2>Free. No&nbsp;ads.</h2>
+      <ul class="list">
+        <li><b>iClassic</b><em>Free</em><p>The whole player, with every music source.</p></li>
+        <li><b>Ads</b><em>None</em><p>Nothing between you and the next song.</p></li>
+        <li><b>Subscription</b><em>None</em><p>There isn’t one.</p></li>
+        <li><b>Tracking</b><em>None</em><p>iClassic has no accounts and no server, and collects no data about you.</p></li>
+        <li><b>iClassic+</b><em>Optional</em><p>More body colours, screens and app icons. You pay once and keep them, and it keeps iClassic free for everyone.</p></li>
+      </ul>
+    </section>
+
+    <section data-title="Help" id="help">
+      <h2>Support</h2>
+      <p class="intro">iClassic is made by one person. If something doesn’t work, write and I’ll help.</p>
+      <p class="intro"><a class="mail" href="mailto:renaldas.urbonas@gmail.com?subject=iClassic">Email support</a></p>
+      <div class="faq">
+        <details><summary>How do I connect Spotify?</summary><p>Settings → Music Sources → Spotify. You need Spotify Premium: Spotify lets other apps play music only for Premium accounts. iClassic opens Spotify’s website for you and fills in the form; you sign in, tick Spotify’s agreement and tap Save. Spotify asks every listener of small apps to create their own free key; it takes about a minute and you only do it once. Apple Music needs no setup at all.</p></details>
+        <details><summary>I sign in to Spotify with Google.</summary><p>Google doesn’t allow signing in inside other apps. Tap <strong>Set up in Safari instead</strong> during setup, or sign in with your email.</p></details>
+        <details><summary>Why do I need my own Spotify key?</summary><p>Spotify only lets small, independent apps reach a few listeners per key. With your own key, iClassic works for you no matter how many people use it. The key stays on your iPhone.</p></details>
+        <details><summary>How do I add my own music?</summary><p>Settings → Music Sources → Local Files, then Music → Add Music. You can choose files on your iPhone, AirDrop them from a Mac, or copy them over a cable (in Finder or Apple Devices, open your iPhone, then Files, then iClassic). MP3, M4A, WAV, AIFF and FLAC files work, and they play without internet.</p></details>
+        <details><summary>How do I add a song to a playlist?</summary><p>Hold the centre button on a song and choose Add to Playlist. It works with Spotify and with your own files. With Spotify, iClassic may first ask you to connect again, once.</p></details>
+        <details><summary>Why do some of my Spotify songs have no cover?</summary><p>Songs that Spotify has from your own files show a plain cover, because Spotify doesn’t share their artwork with other apps.</p></details>
+        <details><summary>Nothing plays when I pick a song.</summary><p>If Spotify was closed, iClassic opens it for a moment and comes straight back. Make sure Spotify is installed on your iPhone, or pick another device with the speaker button in iClassic’s bottom-left corner.</p></details>
+        <details><summary>How do I use the wheel?</summary><p>Settings → How to Use shows every gesture. It works in the player at the top of this page too.</p></details>
+        <details><summary>What is iClassic+?</summary><p>A one-time unlock of extra colours, screens and app icons. There are three levels, Supporter, Pro Supporter and Legend: each unlocks more, and you can move up later by paying the difference. There are no subscriptions and no ads. It keeps iClassic free for everyone.</p></details>
+        <details><summary>I bought iClassic+ on another iPhone.</summary><p>Settings → iClassic+ → Restore Purchases.</p></details>
+      </div>
+    </section>
+  </div>
+</div>
+
+</div>
+
+<footer class="back">
+  <h2>Your turn.</h2>
+  <a class="get" href="https://apps.apple.com/app/id6850431583" data-get><span class="live">Get it on the App Store</span><span class="soon">Coming soon to the App Store</span></a>
+  <p class="links"><a href="privacy.html">Privacy Policy</a><a href="mailto:renaldas.urbonas@gmail.com?subject=iClassic">Email support</a><a href="https://www.instagram.com/iclassicapp/">Instagram</a></p>
+  <p class="fine">Free, no ads. For iPhone with iOS 17 or later. Spotify needs Premium.<br>iClassic is not affiliated with Apple or Spotify. The songs on this page are made up, and so are their covers.</p>
+</footer>
+</body>
+</html>
