@@ -60,6 +60,9 @@
         <button type="button" tabindex="-1" data-do="next">Next song</button>
         <button type="button" tabindex="-1" data-do="previous">Previous song</button>
       </div>
+      <button type="button" class="key corner" aria-label="Devices"></button>
+      <button type="button" class="key side" hidden></button>
+      <input class="type" type="text" tabindex="-1" aria-label="Search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24">
       <p class="hidden" id="live" aria-live="polite"></p>
     </div>
     <p class="hint" id="keys">Drag the wheel or scroll over it. Keys: <kbd>↑</kbd><kbd>↓</kbd> turn, <kbd>Enter</kbd> select, <kbd>Esc</kbd> menu, <kbd>Space</kbd> play.</p>
@@ -70,6 +73,7 @@
     <p class="chosen"><b></b> <span></span></p>
     <div class="strip" id="bodies" role="group" aria-label="Body colours"></div>
     <div class="strip" id="screens" role="group" aria-label="Screens"></div>
+    <div class="strip" id="clicks" role="group" aria-label="Click sounds"></div>
   </section>
 </div>
 
@@ -94,7 +98,7 @@
         <li><b>Ads</b><em>None</em><p>Nothing between you and the next song.</p></li>
         <li><b>Subscription</b><em>None</em><p>There isn’t one.</p></li>
         <li><b>Tracking</b><em>None</em><p>iClassic has no accounts and no server, and collects no data about you.</p></li>
-        <li><b>iClassic+</b><em>Optional</em><p>More body colours, screens and app icons. You pay once and keep them, and it keeps iClassic free for everyone.</p></li>
+        <li><b>iClassic+</b><em>Optional</em><p>More body colours, screens, app icons and click sounds. You pay once and keep them, and it keeps iClassic free for everyone.</p></li>
       </ul>
     </section>
 
@@ -107,11 +111,13 @@
         <details><summary>I sign in to Spotify with Google.</summary><p>Google doesn’t allow signing in inside other apps. Tap <strong>Set up in Safari instead</strong> during setup, or sign in with your email.</p></details>
         <details><summary>Why do I need my own Spotify key?</summary><p>Spotify only lets small, independent apps reach a few listeners per key. With your own key, iClassic works for you no matter how many people use it. The key stays on your iPhone.</p></details>
         <details><summary>How do I add my own music?</summary><p>Settings → Music Sources → Local Files, then Music → Add Music. You can choose files on your iPhone, AirDrop them from a Mac, or copy them over a cable (in Finder or Apple Devices, open your iPhone, then Files, then iClassic). MP3, M4A, WAV, AIFF and FLAC files work, and they play without internet.</p></details>
+        <details><summary>Can I listen without internet?</summary><p>Yes. Your own files always play. For Spotify, download the music in the Spotify app first, then turn on Settings → Offline Mode in iClassic.</p></details>
+        <details><summary>Why don’t I hear the click on wireless headphones?</summary><p>That is on purpose. Bluetooth delays sound a little, so the click would come after your thumb. You feel each step instead, and through the phone or wired headphones you hear it too.</p></details>
         <details><summary>How do I add a song to a playlist?</summary><p>Hold the centre button on a song and choose Add to Playlist. It works with Spotify and with your own files. With Spotify, iClassic may first ask you to connect again, once.</p></details>
         <details><summary>Why do some of my Spotify songs have no cover?</summary><p>Songs that Spotify has from your own files show a plain cover, because Spotify doesn’t share their artwork with other apps.</p></details>
-        <details><summary>Nothing plays when I pick a song.</summary><p>If Spotify was closed, iClassic opens it for a moment and comes straight back. Make sure Spotify is installed on your iPhone, or pick another device with the speaker button in iClassic’s bottom-left corner.</p></details>
+        <details><summary>Nothing plays when I pick a song.</summary><p>If Spotify was closed, iClassic opens it for a moment and comes straight back. Make sure Spotify is installed on your iPhone, or pick another device with the speaker button on the Now Playing screen.</p></details>
         <details><summary>How do I use the wheel?</summary><p>Settings → How to Use shows every gesture. It works in the player at the top of this page too.</p></details>
-        <details><summary>What is iClassic+?</summary><p>A one-time unlock of extra colours, screens and app icons. There are three levels, Supporter, Pro Supporter and Legend: each unlocks more, and you can move up later by paying the difference. There are no subscriptions and no ads. It keeps iClassic free for everyone.</p></details>
+        <details><summary>What is iClassic+?</summary><p>A one-time unlock of extra colours, screens, app icons and click sounds. There are three levels, Supporter, Pro Supporter and Legend: each unlocks more, and you can move up later by paying the difference. There are no subscriptions and no ads. It keeps iClassic free for everyone.</p></details>
         <details><summary>I bought iClassic+ on another iPhone.</summary><p>Settings → iClassic+ → Restore Purchases.</p></details>
       </div>
     </section>

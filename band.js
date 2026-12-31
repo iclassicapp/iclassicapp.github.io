@@ -459,24 +459,14 @@
   }
 
   /* ---------------------------------------------------- the wheel's click */
-  function clickBuffer(studio, soft) {
-    const rate = studio.ctx.sampleRate;
-    let a = 0, b = 0;
-    const lo = 1 - Math.exp((-2 * Math.PI * (soft ? 1700 : 5600)) / rate), hi = 1 - Math.exp((-2 * Math.PI * (soft ? 260 : 1700)) / rate);
-    const buffer = studio.buffer(soft ? 0.12 : 0.05, (t, i, d) => {
-      const n = (Math.random() * 2 - 1) * Math.exp(-t / (soft ? 0.002 : 0.0011));
-      a += (n - a) * lo; b += (n - b) * hi;
-      d[i] = (a - b) * 1.6 + (soft ? Math.sin(2 * Math.PI * 120 * t) * Math.exp(-t / 0.018) * 0.5 : Math.sin(2 * Math.PI * 560 * t) * Math.exp(-t / 0.005) * 0.12);
-    });
-    const d = buffer.getChannelData(0);
-    let peak = 0;
-    for (const x of d) peak = Math.max(peak, Math.abs(x));
-    for (let i = 0; i < d.length; i++) d[i] /= peak;
-    return buffer;
+  /** The app's own sounds: four clicks, each with a lower one for the centre button. */
+  const files = {}, clicks = {};
+  for (const n of ['classic', 'soft', 'dial', 'wood']) {
+    for (const k of [n, `${n}-low`]) files[k] = fetch(`sounds/click-${k}.wav`).then((r) => r.arrayBuffer()).catch(() => null);
   }
 
   /* --------------------------------------------------- what the page uses */
-  let studio, tick, press, clicks, now, timer, quiet, next, origin, wanted = 0.6;
+  let studio, clicked = 0, now, timer, quiet, next, origin, wanted = 0.6;
   /** iPhones: clicks obey the silent switch, a chosen song plays like music. */
   const behave = (type) => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* not there */ } };
 
@@ -486,23 +476,20 @@
       if (!Context) return null;
       behave('ambient');
       try { studio = new Studio(new Context({ latencyHint: 'interactive' })); } catch { return null; }
-      tick = clickBuffer(studio, false);
-      press = clickBuffer(studio, true);
-      clicks = studio.ctx.createGain();
-      clicks.connect(studio.ctx.destination);
+      for (const k in files) files[k].then((b) => b && studio.ctx.decodeAudioData(b)).then((b) => { clicks[k] = b; }).catch(() => {});
       volume(wanted);
     }
     if (studio.ctx.state !== 'running') studio.ctx.resume().catch(() => {});
     return studio;
   }
 
-  function click(kind) {
-    if (!studio || studio.ctx.state !== 'running') return;
-    const b = studio.ctx.createBufferSource(), g = studio.ctx.createGain();
-    b.buffer = kind === 'press' ? press : tick;
-    b.playbackRate.value = 0.97 + Math.random() * 0.06;
-    g.gain.value = kind === 'press' ? 0.16 : 0.2;
-    b.connect(g).connect(clicks);
+  function click(name, low) {
+    const sound = clicks[name + (low ? '-low' : '')], at = performance.now();
+    if (!sound || studio.ctx.state !== 'running' || (!low && at - clicked < 30)) return;   // two at once only sound louder
+    clicked = at;
+    const b = studio.ctx.createBufferSource();
+    b.buffer = sound;
+    b.connect(studio.ctx.destination);
     b.start();
   }
 

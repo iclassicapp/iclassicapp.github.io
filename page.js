@@ -9,7 +9,7 @@
   const chip = (kind, key, tier) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = kind === 'body' ? 'shell' : 'face-chip';
+    b.className = { body: 'shell', screen: 'face-chip', click: 'click-chip' }[kind];
     b.dataset.key = key;
     b.setAttribute('aria-label', `${player.name(key)}, ${player.comesWith(tier)}`);
     if (kind === 'body') {
@@ -17,7 +17,8 @@
       b.style.setProperty('--b1', look.a); b.style.setProperty('--b2', look.b);
       b.dataset.wheel = look.dark ? 'dark' : 'light';
       b.innerHTML = '<i></i><u></u>';
-    } else {
+    } else if (kind === 'click') b.innerHTML = `${player.ICONS.loud}${player.name(key)}`;
+    else {
       b.dataset.screen = key;
       b.innerHTML = '<span></span><i>Music</i><i>Settings</i><i>Shuffle</i>';
     }
@@ -26,15 +27,16 @@
   };
   $('#bodies').append(...Object.entries(player.BODIES).map(([k, b]) => chip('body', k, b.tier)));
   $('#screens').append(...Object.entries(player.SCREENS).map(([k, tier]) => chip('screen', k, tier)));
+  $('#clicks').append(...Object.entries(player.CLICKS).map(([k, tier]) => chip('click', k, tier)));
 
   let last = 'body';
   function tell(kind = last) {
     last = kind;
     const now = player.look();
-    const key = now[kind], tier = kind === 'body' ? player.BODIES[key].tier : player.SCREENS[key];
+    const key = now[kind], tier = { body: player.BODIES[key]?.tier, screen: player.SCREENS[key], click: player.CLICKS[key] }[kind];
     $('b', chosen).textContent = player.name(key);
     $('span', chosen).textContent = tier ? `Comes with ${player.comesWith(tier)}` : 'Free';
-    for (const [k, id] of [['body', '#bodies'], ['screen', '#screens']]) {
+    for (const [k, id] of [['body', '#bodies'], ['screen', '#screens'], ['click', '#clicks']]) {
       for (const b of $$('button', $(id))) b.setAttribute('aria-pressed', String(b.dataset.key === now[k]));
     }
   }
