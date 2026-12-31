@@ -76,6 +76,23 @@
   addEventListener('scroll', ask, { passive: true });
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { x = e.clientX / innerWidth; ask(); } }, { passive: true });
 
+  /* In another app's browser (Instagram) the window grows and shrinks as the bars come
+     and go. On phones the player keeps the size it opened with, until the phone is turned. */
+  if (matchMedia('(pointer: coarse)').matches) {
+    let wide = 0;
+    const measure = () => {
+      const ruler = document.createElement('div');
+      ruler.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100vh;height:100svh';
+      document.body.append(ruler);
+      root.setProperty('--tall', `${ruler.offsetHeight}px`);
+      ruler.remove();
+    };
+    const hold = () => { if (innerWidth !== wide) { wide = innerWidth; setTimeout(measure, 400); measure(); } };      // turning takes a moment
+    wide = innerWidth;
+    measure();
+    addEventListener('resize', hold);
+  }
+
   /* Fine lines of brushed metal, drawn once. */
   const c = document.createElement('canvas');
   c.width = 1; c.height = 900;

@@ -57,7 +57,7 @@ img { display: block; }
 [data-store=live] .soon, [data-store=soon] .live { display: none; }
 
 /* ------------------------------------------------ the front: body colours */
-.face { position: relative; isolation: isolate; background: linear-gradient(var(--b1), var(--b2) 100vh); }
+.face { position: relative; isolation: isolate; background: linear-gradient(var(--b1), var(--b2) var(--tall, 100vh)); }
 .face::before, .face::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s; }
 .face::before { background: var(--brush) repeat; }
 .face::after { background: linear-gradient(105deg, transparent 32%, var(--sheen) 50%, transparent 68%) var(--light, 40%) 0 / 260% 100% no-repeat; }
@@ -76,13 +76,13 @@ nav .cap::after { content: ''; position: absolute; inset: -6px 0; }
 /* Phones, and tablets held upright: screen above, wheel below, as in the app. */
 .hero {
   --lcd: min(100vw - 36px, (100vh - 150px) * .62);
-  --lcd: min(100vw - 36px, (100svh - 150px) * .62);
+  --lcd: min(100vw - 36px, (var(--tall, 100svh) - 150px) * .62);
   --wheel: min(78vw, 100vh - 146px - var(--lcd) * .78);
-  --wheel: min(78vw, 100svh - 146px - var(--lcd) * .78);
+  --wheel: min(78vw, var(--tall, 100svh) - 146px - var(--lcd) * .78);
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
 .words { display: contents; }
-h1 { order: 1; font-size: clamp(22px, min(6.7vw, 4.2svh), 46px); line-height: 1.1; padding: 2px 0 14px; }
+h1 { order: 1; font-size: clamp(22px, min(6.7vw, var(--tall, 100svh) * .042), 46px); line-height: 1.1; padding: 2px 0 14px; }
 .player { order: 2; }
 .lead { order: 3; margin-top: 30px; max-width: 32em; font-size: 19px; line-height: 1.42; font-weight: 500; text-wrap: pretty; }
 .act { order: 4; margin-top: 22px; }
@@ -111,7 +111,7 @@ h1 { order: 1; font-size: clamp(22px, min(6.7vw, 4.2svh), 46px); line-height: 1.
 @media (min-aspect-ratio: 1/1) and (min-width: 560px) and (max-height: 520px) {
   header { height: 46px; }
   .hero {
-    --lcd: min((100vh - 68px) / .78, 54vw); --lcd: min((100svh - 68px) / .78, 54vw); --wheel: min(100vh - 74px, 38vw); --wheel: min(100svh - 74px, 38vw);
+    --lcd: min((100vh - 68px) / .78, 54vw); --lcd: min((var(--tall, 100svh) - 68px) / .78, 54vw); --wheel: min(100vh - 74px, 38vw); --wheel: min(var(--tall, 100svh) - 74px, 38vw);
     display: grid; grid-template-columns: var(--lcd) var(--wheel); column-gap: 5vw; justify-content: center; text-align: left;
   }
   .player { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; order: 0; }
@@ -127,7 +127,7 @@ h1 { order: 1; font-size: clamp(22px, min(6.7vw, 4.2svh), 46px); line-height: 1.
 @media (min-width: 900px) and (min-height: 521px) and (min-aspect-ratio: 1/1) {
   [data-ink=dark] { --back: color-mix(in oklab, var(--b1) 52%, #fff); }
   [data-ink=light] { --back: color-mix(in oklab, var(--b2) 70%, #000); }
-  .front, .hero { --d: min((100vh - 100px) / 1.62, 40vw, 580px); --d: min((100svh - 100px) / 1.62, 40vw, 580px); }
+  .front, .hero { --d: min((100vh - 100px) / 1.62, 40vw, 580px); --d: min((var(--tall, 100svh) - 100px) / 1.62, 40vw, 580px); }
   html, body, .face { background: var(--back); }
   .face::before, .face::after { display: none; }
   .hero {
@@ -158,7 +158,7 @@ h1 { order: 1; font-size: clamp(22px, min(6.7vw, 4.2svh), 46px); line-height: 1.
 /* Wide enough for three: the words, the player, and its colours. */
 @media (min-width: 1200px) and (min-height: 521px) and (min-aspect-ratio: 1/1) {
   .front { display: grid; grid-template-columns: minmax(0, 1fr) var(--d) minmax(0, 1fr); grid-template-rows: auto 1fr auto auto 1fr; column-gap: clamp(34px, 4vw, 76px); max-width: 1500px; margin: 0 auto; padding-bottom: 72px; padding-inline: clamp(20px, 2.6vw, 44px); }
-  .front, .hero { --d: min((100vh - 100px) / 1.62, 35vw, 580px); --d: min((100svh - 100px) / 1.62, 35vw, 580px); }
+  .front, .hero { --d: min((100vh - 100px) / 1.62, 35vw, 580px); --d: min((var(--tall, 100svh) - 100px) / 1.62, 35vw, 580px); }
   header { grid-column: 1 / -1; width: 100%; max-width: none; }
   .hero { display: contents; text-align: left; }
   .player { --lcd: calc(var(--d) * .84); --wheel: calc(var(--d) * .69); grid-column: 2; grid-row: 2 / 6; align-self: start; margin-top: 6px; }
