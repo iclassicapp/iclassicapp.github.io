@@ -3,6 +3,7 @@
 @property --b1 { syntax: '<color>'; inherits: true; initial-value: #f7f7f7; }
 @property --b2 { syntax: '<color>'; inherits: true; initial-value: #dbdbdb; }
 @property --angle { syntax: '<angle>'; inherits: true; initial-value: -90deg; }
+@property --pop { syntax: '<number>'; inherits: true; initial-value: .6; }
 
 /* ------------------------------------------------------------ the screens */
 [data-screen] {
@@ -201,10 +202,10 @@ h1 { order: 1; font-size: clamp(22px, min(6.7vw, 4.2svh), 46px); line-height: 1.
 .wheel .finger {
   width: 17%; height: 17%; border-radius: 50%; background: #2985ff; border: 2.5px solid #fff; opacity: 0;
   box-shadow: 0 0 0 5.1cqw rgb(41 133 255 / .3), 0 0 8px rgb(0 0 0 / .3);
-  transform: translate(-50%, -50%) rotate(var(--angle)) translateX(34.5cqw) scale(.6);
-  transition: --angle .6s ease-in-out, opacity .3s, transform .3s;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateX(34.5cqw) scale(var(--pop));
+  transition: --angle .6s ease-in-out, --pop .3s, opacity .3s;      /* never the transform itself: it would chase the angle and jump back */
 }
-.wheel .finger.show { opacity: 1; transform: translate(-50%, -50%) rotate(var(--angle)) translateX(34.5cqw); }
+.wheel .finger.show { opacity: 1; --pop: 1; }
 .wheel .finger.ghost { transition: --angle .09s linear, opacity .25s; }
 .wheel button { position: absolute; left: 32%; top: 32%; width: 36%; height: 36%; opacity: 0; pointer-events: none; border: 0; padding: 0; }
 .wheel button[data-do=menu] { top: 4%; height: 22%; } .wheel button[data-do=play] { top: 74%; height: 22%; }
