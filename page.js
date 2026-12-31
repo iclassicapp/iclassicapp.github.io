@@ -77,9 +77,11 @@
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { x = e.clientX / innerWidth; ask(); } }, { passive: true });
 
   /* In another app's browser (Instagram) the window grows and shrinks as the bars come
-     and go. On phones the player keeps the size it opened with, until the phone is turned. */
+     and go. On phones the player keeps the size it had at the first touch, until the
+     phone is turned. */
   if (matchMedia('(pointer: coarse)').matches) {
-    let wide = 0;
+    const page = document.documentElement;
+    let wide = page.clientWidth, touched = false;
     const measure = () => {
       const ruler = document.createElement('div');
       ruler.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100vh;height:100svh';
@@ -87,10 +89,15 @@
       root.setProperty('--tall', `${ruler.offsetHeight}px`);
       ruler.remove();
     };
-    const hold = () => { if (innerWidth !== wide) { wide = innerWidth; setTimeout(measure, 400); measure(); } };      // turning takes a moment
-    wide = innerWidth;
     measure();
-    addEventListener('resize', hold);
+    addEventListener('touchstart', () => { touched = true; }, { once: true, passive: true, capture: true });
+    addEventListener('resize', () => {
+      const turned = Math.abs(page.clientWidth - wide) > 40;
+      if (touched && !turned) return;
+      wide = page.clientWidth;
+      measure();
+      if (turned) setTimeout(measure, 400);                  // turning takes a moment
+    });
   }
 
   /* Fine lines of brushed metal, drawn once. */
